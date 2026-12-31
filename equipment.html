@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* Page header override — dark photo background */
-.page-header{height:50vh;position:relative;display:flex;align-items:flex-end;padding:0 48px 80px;background:var(--deep);overflow:hidden;}
+.page-header{min-height:50vh;position:relative;display:flex;align-items:flex-end;padding:130px 48px 80px;background:var(--deep);overflow:hidden;}
 .page-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.95) 0%,rgba(10,9,8,.4) 100%);z-index:1;}
-.page-header-bg{position:absolute;inset:0;background:url('photos/carousel-1-console.jpg') center/cover no-repeat;filter:brightness(.35);}
+.page-header-bg{position:absolute;inset:0;background:url('photos/large/carousel-1-console.webp') center/cover no-repeat;filter:brightness(.35);}
 .page-header h1,.page-header .page-header-label{position:relative;z-index:2;}
 .gear-section { padding: 0 48px 80px; }
 .gear-section h3 {
@@ -149,7 +149,7 @@
   filter: invert(1) hue-rotate(180deg) brightness(0.85) saturate(0.7);
 }
 @media(max-width:768px){
-  .page-header{padding:0 24px 60px;height:40vh;}
+  .page-header{padding:120px 24px 60px;height:auto;min-height:40vh;}
   .rates-grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
   .gear-section { padding: 0 24px 60px; }
   .dims-grid { grid-template-columns: repeat(2,1fr); }
@@ -329,7 +329,7 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand"><div class="logo">Fresh Ground Sound</div><div class="tagline">Ventura, California · Est. 1983</div><p>Professional recording, rehearsal, and live sound production on the coast of Southern California.</p></div>
-    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
     <div class="footer-col"><h4>Services</h4><ul><li><a href="#recording">Recording — $60/hr</a></li><li><a href="#rehearsal">Rehearsal — $30/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><p>3740 Transport Street<br>Ventura, CA 93003<br><br><a href="tel:8056442579">(805) 644-2579</a><br><a href="mailto:Freshgroundsound@gmail.com">Freshgroundsound@gmail.com</a></p></div>
   </div>

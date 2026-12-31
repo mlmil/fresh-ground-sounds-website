@@ -81,6 +81,7 @@ overlay.innerHTML = `
   <ul class="mobile-nav-links">
     <li><a href="index.html"${currentPage === 'index.html' ? ' class="active"' : ''}>Home</a></li>
     <li><a href="artists.html"${currentPage === 'artists.html' ? ' class="active"' : ''}>Artists</a></li>
+    <li><a href="gallery.html"${currentPage === 'gallery.html' ? ' class="active"' : ''}>Gallery</a></li>
     <li><a href="equipment.html"${currentPage === 'equipment.html' ? ' class="active"' : ''}>Equipment</a></li>
     <li><a href="about.html"${currentPage === 'about.html' ? ' class="active"' : ''}>About</a></li>
     <li><a href="contact.html"${currentPage === 'contact.html' ? ' class="active"' : ''}>Book a Session</a></li>

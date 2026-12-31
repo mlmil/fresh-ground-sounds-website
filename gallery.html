@@ -35,9 +35,9 @@ nav.scrolled{border-bottom-color:var(--hairline);background:rgba(10,9,8,.97);}
 .nav-phone:hover{color:var(--amber);}
 
 /* PAGE HEADER */
-.page-header{height:50vh;position:relative;display:flex;align-items:flex-end;padding:0 48px 80px;background:var(--deep);overflow:hidden;}
+.page-header{min-height:50vh;position:relative;display:flex;align-items:flex-end;padding:130px 48px 80px;background:var(--deep);overflow:hidden;}
 .page-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.95) 0%,rgba(10,9,8,.4) 100%);z-index:1;}
-.page-header-bg{position:absolute;inset:0;background:url('photos/carousel-3-session.jpg') center/cover no-repeat;filter:brightness(.35);}
+.page-header-bg{position:absolute;inset:0;background:url('photos/large/carousel-3-session.webp') center/cover no-repeat;filter:brightness(.35);}
 .page-header-label{position:relative;z-index:2;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.4em;color:var(--tape);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:16px;}
 .page-header-label::before{content:'';display:block;width:40px;height:1px;background:var(--tape);}
 .page-header h1{position:relative;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:.02em;color:var(--cream);}
@@ -82,7 +82,7 @@ footer{padding:80px 48px 0;border-top:1px solid var(--hairline);}
 @media(max-width:768px){
   nav{padding:18px 24px;}
   .nav-links{display:none;}
-  .page-header{padding:0 24px 60px;height:40vh;}
+  .page-header{padding:120px 24px 60px;height:auto;min-height:40vh;}
   .gallery-section{padding:60px 24px;}
   .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
   .footer-grid{grid-template-columns:1fr;gap:32px;}
@@ -118,30 +118,30 @@ footer{padding:80px 48px 0;border-top:1px solid var(--hairline);}
 <div class="gallery-section">
   <div class="section-label reveal">Studio Life</div>
   <div class="gallery-grid reveal">
-    <div class="gallery-item"><img src="photos/carousel-1-band.jpg" alt="Band recording session" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-1-console.jpg" alt="Console overview" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-2-ssl.jpg" alt="SSL console" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-3-session.jpg" alt="Studio session" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-4-drums.jpg" alt="Drum tracking" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-4-engineer.jpg" alt="Engineer mixing" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-5-drums.jpg" alt="Drums in live room" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-5-rehearsal.jpg" alt="Rehearsal room" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-6-liveroom.jpg" alt="Live room" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-7-lounge.jpg" alt="Studio lounge" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/carousel-8-vu.jpg" alt="VU meters" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig-1-vocalist.jpg" alt="Vocalist tracking" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig-2-drums.jpg" alt="Drum setup" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig-3-console.jpg" alt="Console close-up" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig-4-guitar.jpg" alt="Guitar recording" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig-5-ua.jpg" alt="Universal Audio gear" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig-6-session.jpg" alt="Session in progress" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-1-band.jpg" alt="Full band" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-1-vocalist-male.jpg" alt="Male vocalist" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-2-distressor.jpg" alt="Distressor compressor" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-4-rack.jpg" alt="Outboard rack" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-5-piano.jpg" alt="Piano room" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-6-guitar.jpg" alt="Guitar amp" loading="lazy"></div>
-    <div class="gallery-item"><img src="photos/ig2-couch.jpg" alt="Studio lounge area" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-1-band.webp" alt="Band recording session" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-1-console.webp" alt="Console overview" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-2-ssl.webp" alt="SSL console" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-3-session.webp" alt="Studio session" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-4-drums.webp" alt="Drum tracking" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-4-engineer.webp" alt="Engineer mixing" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-5-drums.webp" alt="Drums in live room" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-5-rehearsal.webp" alt="Rehearsal room" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-6-liveroom.webp" alt="Live room" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-7-lounge.webp" alt="Studio lounge" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/carousel-8-vu.webp" alt="VU meters" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig-1-vocalist.webp" alt="Vocalist tracking" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig-2-drums.webp" alt="Drum setup" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig-3-console.webp" alt="Console close-up" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig-4-guitar.webp" alt="Guitar recording" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig-5-ua.webp" alt="Universal Audio gear" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig-6-session.webp" alt="Session in progress" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-1-band.webp" alt="Full band" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-1-vocalist-male.webp" alt="Male vocalist" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-2-distressor.webp" alt="Distressor compressor" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-4-rack.webp" alt="Outboard rack" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-5-piano.webp" alt="Piano room" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-6-guitar.webp" alt="Guitar amp" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/small/ig2-couch.webp" alt="Studio lounge area" loading="lazy"></div>
   </div>
 </div>
 
@@ -182,7 +182,7 @@ items.forEach((img,i)=>{
 
 function openLightbox(index){
   currentIndex=index;
-  lightboxImg.src=items[currentIndex].src;
+  lightboxImg.src=items[currentIndex].src.replace('/small/','/large/');
   lightbox.classList.add('active');
   document.body.style.overflow='hidden';
 }
@@ -192,7 +192,7 @@ function closeLightbox(){
 }
 function changeImage(dir){
   currentIndex=(currentIndex+dir+items.length)%items.length;
-  lightboxImg.src=items[currentIndex].src;
+  lightboxImg.src=items[currentIndex].src.replace('/small/','/large/');
 }
 
 lightbox.addEventListener('click',(e)=>{if(e.target===lightbox)closeLightbox();});

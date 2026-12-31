@@ -421,6 +421,7 @@ footer {
 .mobile-nav-links li:nth-child(3) a { transition-delay: 0.16s; }
 .mobile-nav-links li:nth-child(4) a { transition-delay: 0.21s; }
 .mobile-nav-links li:nth-child(5) a { transition-delay: 0.26s; }
+.mobile-nav-links li:nth-child(6) a { transition-delay: 0.31s; }
 .mobile-nav-links li a:hover { color: var(--cream); }
 .mobile-nav-links li a.active { color: var(--amber); }
 .mobile-nav-phone-link {
@@ -450,3 +451,6 @@ footer {
   .nav-hamburger { display: none !important; }
   .mobile-nav-overlay { display: none !important; }
 }
+
+/* No custom cursor on touch screens */
+@media (hover: none) { .cursor, .cursor-ring { display: none; } }
