@@ -248,9 +248,12 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
 .mobile-nav-phone-link{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.2em;color:var(--tape);text-decoration:none;margin-top:36px;opacity:0;transition:opacity .4s ease .32s,color .3s;}
 .mobile-nav-overlay.is-open .mobile-nav-phone-link{opacity:1;}
 .mobile-nav-phone-link:hover{color:var(--amber);}
-@media(max-width:900px){nav{padding:18px 24px;}.nav-links{display:none;}.nav-hamburger{display:flex;}.mobile-nav-overlay{display:flex;}.hero-content{padding:0 24px 120px;}.services-strip{grid-template-columns:1fr;}.svc{border-left:1px solid var(--hairline);}#booking{padding:64px 24px;}.ig-grid{grid-template-columns:repeat(3,1fr);}.rates-strip{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:10px;text-align:center;}#chatWidget{width:calc(100vw - 32px);right:16px;}}
+@media(max-width:900px){nav{padding:18px 24px;}.hero-content{padding:0 24px 120px;}.services-strip{grid-template-columns:1fr;}.svc{border-left:1px solid var(--hairline);}#booking{padding:64px 24px;}.ig-grid{grid-template-columns:repeat(3,1fr);}.rates-strip{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:10px;text-align:center;}#chatWidget{width:calc(100vw - 32px);right:16px;}}
 @media(max-width:600px){.ig-grid{grid-template-columns:repeat(2,1fr);}.rates-strip{grid-template-columns:1fr;}.booking-intro{flex-direction:column;}.ig-header{flex-direction:column;align-items:flex-start;gap:12px;}.map-section{padding:0 24px 60px;}}
-@media(min-width:901px){.nav-hamburger{display:none!important;}.mobile-nav-overlay{display:none!important;}}
+@media(max-width:1320px){.nav-links{display:none;}.nav-hamburger{display:flex;}.mobile-nav-overlay{display:flex;}}
+@media(min-width:769px) and (max-width:1320px){.nav-phone{margin-left:auto;margin-right:24px;}}
+@media(max-height:600px){.mobile-nav-overlay{padding:104px 48px 8px;}.mobile-nav-links li a{font-size:22px;padding:4px 0;}.mobile-nav-phone-link{margin-top:12px;}}
+@media(min-width:1321px){.nav-hamburger{display:none!important;}.mobile-nav-overlay{display:none!important;}}
 /* No custom cursor on touch screens */
 @media(hover:none){.cursor,.cursor-ring{display:none;}}
 </style>
@@ -369,6 +372,13 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
       frameborder="0"
       scrolling="no">
     </iframe>
+    <script>
+      // Phones get the list view: the month grid is too narrow to show names
+      if (window.matchMedia('(max-width:768px)').matches) {
+        var cal = document.currentScript.previousElementSibling;
+        cal.src = cal.src.replace('mode=MONTH', 'mode=AGENDA');
+      }
+    </script>
   </div>
   <div class="rates-strip reveal" style="transition-delay:.2s">
     <div class="rate-card"><div class="rate-label">Recording per hour</div><div class="rate-price">$60 <small>/hr</small></div></div>

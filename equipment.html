@@ -320,6 +320,13 @@
       frameborder="0"
       scrolling="no">
     </iframe>
+    <script>
+      // Phones get the list view: the month grid is too narrow to show names
+      if (window.matchMedia('(max-width:768px)').matches) {
+        var cal = document.currentScript.previousElementSibling;
+        cal.src = cal.src.replace('mode=MONTH', 'mode=AGENDA');
+      }
+    </script>
   </div>
   <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--muted);margin-top:16px;">
     See an open slot? <a href="contact.html" style="color:var(--tape);text-decoration:none;">Contact us to reserve it →</a>

@@ -7,6 +7,7 @@
 <meta name="description" content="Photo gallery of Fresh Ground Sound recording studio in Ventura, CA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 <style>
 :root{--black:#0a0908;--deep:#111010;--warm-dark:#1a1714;--tape:#c17f3b;--amber:#e8a84c;--cream:#f0e6d3;--muted:#8a7d6e;--hairline:rgba(193,127,59,0.2);--glow:rgba(232,168,76,0.07);}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
@@ -79,9 +80,9 @@ footer{padding:80px 48px 0;border-top:1px solid var(--hairline);}
 .footer-col p a:hover{color:var(--amber);}
 .footer-bottom{display:flex;justify-content:space-between;padding:24px 0;border-top:1px solid var(--hairline);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;}
 
+@media(max-width:1320px){.nav-links{display:none;}}
 @media(max-width:768px){
   nav{padding:18px 24px;}
-  .nav-links{display:none;}
   .page-header{padding:120px 24px 60px;height:auto;min-height:40vh;}
   .gallery-section{padding:60px 24px;}
   .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
