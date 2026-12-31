@@ -224,7 +224,7 @@
   color: var(--muted);
 }
 
-/* Email / text handoff */
+/* Email handoff */
 .form-handoff { display: none; margin-top: 32px; padding: 28px 24px; border: 1px solid var(--tape); }
 .form-handoff h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 8px; }
 .form-handoff p { font-size: 15px; line-height: 1.7; color: var(--cream); }
@@ -323,15 +323,8 @@
       <a href="tel:8056442579" class="qc-btn">
         <span class="qc-btn-icon">📞</span>
         <div class="qc-btn-text">
-          <span class="label">Call or Text</span>
+          <span class="label">Call</span>
           <span class="value">(805) 644-2579</span>
-        </div>
-      </a>
-      <a href="sms:8056442579" class="qc-btn">
-        <span class="qc-btn-icon">💬</span>
-        <div class="qc-btn-text">
-          <span class="label">Text Us</span>
-          <span class="value">Send a Text Message</span>
         </div>
       </a>
       <a href="mailto:Freshgroundsound@gmail.com" class="qc-btn">
@@ -356,10 +349,10 @@
       <div class="info-label">Quick Rates</div>
       <div class="info-value" style="font-size:16px">
         <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding:10px 0;font-family:'DM Mono',monospace;font-size:12px;">
-          <span style="color:var(--muted)">Recording</span><span style="color:var(--amber)">$60/hr</span>
+          <span style="color:var(--muted)">Recording</span><span style="color:var(--amber)">$70/hr</span>
         </div>
         <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding:10px 0;font-family:'DM Mono',monospace;font-size:12px;">
-          <span style="color:var(--muted)">Rehearsal</span><span style="color:var(--amber)">$30/hr</span>
+          <span style="color:var(--muted)">Rehearsal</span><span style="color:var(--amber)">$35/hr</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding:10px 0;font-family:'DM Mono',monospace;font-size:12px;">
           <span style="color:var(--muted)">Block Rates</span><span style="color:var(--tape)">Inquire</span>
@@ -404,8 +397,8 @@
           <label for="service">Service *</label>
           <select id="service" name="service" required onchange="updateEstimate()">
             <option value="" disabled selected>Select a service</option>
-            <option value="recording">Recording — $60/hr</option>
-            <option value="rehearsal">Rehearsal — $30/hr</option>
+            <option value="recording">Recording — $70/hr</option>
+            <option value="rehearsal">Rehearsal — $35/hr</option>
             <option value="live-sound">Live Sound Production</option>
             <option value="block-rate">Block Rate (inquire)</option>
           </select>
@@ -478,10 +471,9 @@
 
     <div class="form-handoff" id="formHandoff" role="status">
       <h3>One more step</h3>
-      <p>Your request is ready but not sent yet. Press send in the email that opens, or choose an option below.</p>
+      <p>Your request is ready but not sent yet. Press send in the email that opens. If nothing opens, use the button below.</p>
       <div class="form-handoff-actions">
         <a id="sendEmail" class="btn-primary" href="mailto:Freshgroundsound@gmail.com">Open Email</a>
-        <a id="sendText" class="btn-primary" href="sms:8056442579">Send as Text</a>
       </div>
       <p>No email app? Copy this to Freshgroundsound@gmail.com or call (805) 644-2579.</p>
       <pre id="requestSummary"></pre>
@@ -518,7 +510,7 @@
   <div class="footer-grid">
     <div class="footer-brand"><div class="logo">Fresh Ground Sound</div><div class="tagline">Ventura, California · Est. 1983</div><p>Professional recording, rehearsal, and live sound production on the coast of Southern California.</p></div>
     <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
-    <div class="footer-col"><h4>Services</h4><ul><li><a href="equipment.html">Recording — $60/hr</a></li><li><a href="equipment.html">Rehearsal — $30/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="equipment.html">Recording — $70/hr</a></li><li><a href="equipment.html">Rehearsal — $35/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><p>3740 Transport Street<br>Ventura, CA 93003<br><br><a href="tel:8056442579">(805) 644-2579</a><br><a href="mailto:Freshgroundsound@gmail.com">Freshgroundsound@gmail.com</a></p></div>
   </div>
   <div class="footer-bottom"><p>© 2025 Fresh Ground Records</p><p>3740 Transport Street · Ventura, CA 93003</p></div>
@@ -534,7 +526,7 @@ function updateEstimate() {
   const totalEl = document.getElementById('estTotal');
   const noteEl = document.getElementById('estNote');
 
-  const rates = { recording: 60, rehearsal: 30 };
+  const rates = { recording: 70, rehearsal: 35 };
 
   if (!service || !hours || !(service in rates)) {
     estimator.style.display = 'none';
@@ -563,7 +555,7 @@ function updateEstimate() {
   noteEl.innerHTML = `Estimate only<br>Final rate confirmed at booking`;
 }
 
-// Fallback delivery: a pre-filled email or text the visitor sends themselves
+// Fallback delivery: a pre-filled email the visitor sends themselves
 function openBookingEmail(form) {
   const field = id => {
     const el = document.getElementById(id);
@@ -574,11 +566,9 @@ function openBookingEmail(form) {
     ['Hours', 'hours'], ['Preferred date', 'preferred-date'], ['Preferred time', 'preferred-time'],
     ['Project type', 'project-type'], ['Details', 'message']
   ].filter(([, id]) => field(id)).map(([label, id]) => `${label}: ${field(id)}`).join('\n');
-  const text = encodeURIComponent(body);
-  const mailto = `mailto:Freshgroundsound@gmail.com?subject=${encodeURIComponent('Session request from ' + field('name'))}&body=${text}`;
+  const mailto = `mailto:Freshgroundsound@gmail.com?subject=${encodeURIComponent('Session request from ' + field('name'))}&body=${encodeURIComponent(body)}`;
 
   document.getElementById('sendEmail').href = mailto;
-  document.getElementById('sendText').href = `sms:8056442579?&body=${text}`;
   document.getElementById('requestSummary').textContent = body;
   const panel = document.getElementById('formHandoff');
   panel.style.display = 'block';
