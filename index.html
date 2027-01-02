@@ -243,13 +243,19 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
 .mobile-nav-links li:nth-child(3) a{transition-delay:.16s;}
 .mobile-nav-links li:nth-child(4) a{transition-delay:.21s;}
 .mobile-nav-links li:nth-child(5) a{transition-delay:.26s;}
+.mobile-nav-links li:nth-child(6) a{transition-delay:.31s;}
 .mobile-nav-links li a:hover{color:var(--cream);}
 .mobile-nav-phone-link{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.2em;color:var(--tape);text-decoration:none;margin-top:36px;opacity:0;transition:opacity .4s ease .32s,color .3s;}
 .mobile-nav-overlay.is-open .mobile-nav-phone-link{opacity:1;}
 .mobile-nav-phone-link:hover{color:var(--amber);}
-@media(max-width:900px){nav{padding:18px 24px;}.nav-links{display:none;}.nav-hamburger{display:flex;}.mobile-nav-overlay{display:flex;}.hero-content{padding:0 24px 120px;}.services-strip{grid-template-columns:1fr;}.svc{border-left:1px solid var(--hairline);}#booking{padding:64px 24px;}.ig-grid{grid-template-columns:repeat(3,1fr);}.rates-strip{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:10px;text-align:center;}#chatWidget{width:calc(100vw - 32px);right:16px;}}
+@media(max-width:900px){nav{padding:18px 24px;}.hero-content{padding:0 24px 120px;}.services-strip{grid-template-columns:1fr;}.svc{border-left:1px solid var(--hairline);}#booking{padding:64px 24px;}.ig-grid{grid-template-columns:repeat(3,1fr);}.rates-strip{grid-template-columns:repeat(2,1fr);}.footer-grid{grid-template-columns:1fr;gap:32px;}.footer-bottom{flex-direction:column;gap:10px;text-align:center;}#chatWidget{width:calc(100vw - 32px);right:16px;}}
 @media(max-width:600px){.ig-grid{grid-template-columns:repeat(2,1fr);}.rates-strip{grid-template-columns:1fr;}.booking-intro{flex-direction:column;}.ig-header{flex-direction:column;align-items:flex-start;gap:12px;}.map-section{padding:0 24px 60px;}}
-@media(min-width:901px){.nav-hamburger{display:none!important;}.mobile-nav-overlay{display:none!important;}}
+@media(max-width:1320px){.nav-links{display:none;}.nav-hamburger{display:flex;}.mobile-nav-overlay{display:flex;}}
+@media(min-width:769px) and (max-width:1320px){.nav-phone{margin-left:auto;margin-right:24px;}}
+@media(max-height:600px){.mobile-nav-overlay{padding:104px 48px 8px;}.mobile-nav-links li a{font-size:22px;padding:4px 0;}.mobile-nav-phone-link{margin-top:12px;}}
+@media(min-width:1321px){.nav-hamburger{display:none!important;}.mobile-nav-overlay{display:none!important;}}
+/* No custom cursor on touch screens */
+@media(hover:none){.cursor,.cursor-ring{display:none;}}
 </style>
 </head>
 <body>
@@ -276,6 +282,7 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
   <ul class="mobile-nav-links">
     <li><a href="index.html" class="active">Home</a></li>
     <li><a href="artists.html">Artists</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
     <li><a href="equipment.html">Equipment</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Book a Session</a></li>
@@ -286,15 +293,15 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
 <section id="hero">
   <div class="carousel">
     <div class="carousel-track" id="carTrack">
-      <div class="carousel-slide active"><img src="photos/carousel-1-console.jpg" alt="Engineer at the console"></div>
-      <div class="carousel-slide"><img src="photos/carousel-2-ssl.jpg" alt="SSL XL-Desk recording console"></div>
-      <div class="carousel-slide"><img src="photos/carousel-3-session.jpg" alt="Recording session, engineer and vocalist"></div>
-      <div class="carousel-slide"><img src="photos/carousel-4-engineer.jpg" alt="Engineer at console with vocalist on screen"></div>
-      <div class="carousel-slide"><img src="photos/carousel-5-drums.jpg" alt="Drum tracking session"></div>
-      <div class="carousel-slide"><img src="photos/carousel-6-liveroom.jpg" alt="Live room setup"></div>
-      <div class="carousel-slide"><img src="photos/carousel-7-lounge.jpg" alt="Studio lounge and tracking room"></div>
-      <div class="carousel-slide"><img src="photos/carousel-8-vu.jpg" alt="Chandler Limited VU meters"></div>
-      <div class="carousel-slide"><img src="photos/carousel-9-wideshot.png" alt="Studio wide shot"></div>
+      <div class="carousel-slide active"><img src="photos/large/carousel-1-console.webp" alt="Engineer at the console"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-2-ssl.webp" alt="SSL XL-Desk recording console"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-3-session.webp" alt="Recording session, engineer and vocalist"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-4-engineer.webp" alt="Engineer at console with vocalist on screen"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-5-drums.webp" alt="Drum tracking session"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-6-liveroom.webp" alt="Live room setup"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-7-lounge.webp" alt="Studio lounge and tracking room"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-8-vu.webp" alt="Studio VU meters"></div>
+      <div class="carousel-slide"><img src="photos/large/carousel-9-wideshot.webp" alt="Studio wide shot"></div>
     </div>
     <div class="car-overlay"></div>
   </div>
@@ -329,15 +336,15 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
 </section>
 
 <div class="services-strip">
-  <div class="svc reveal"><span class="svc-icon">&#127932;</span><h3>Recording</h3><div class="rate">$60 / hr</div><p>SSL-XL console, Pro Tools, UAD processing, vintage outboard. Tracking, overdubbing, and mixing with experienced engineers.</p></div>
-  <div class="svc reveal" style="transition-delay:.1s"><span class="svc-icon">&#127928;</span><h3>Rehearsal</h3><div class="rate">$30 / hr</div><p>Full PA, drum kit, bass cab. 20x15 room with 16ft ceilings. Book from 11am-10pm, 3-hour minimum weeknights.</p></div>
+  <div class="svc reveal"><span class="svc-icon">&#127932;</span><h3>Recording</h3><div class="rate">$70 / hr</div><p>SSL-XL console, Pro Tools, UAD processing, vintage outboard. Tracking, overdubbing, and mixing with experienced engineers.</p></div>
+  <div class="svc reveal" style="transition-delay:.1s"><span class="svc-icon">&#127928;</span><h3>Rehearsal</h3><div class="rate">$35 / hr</div><p>Full PA, drum kit, bass cab. 20x15 room with 16ft ceilings. Book from 11am-10pm, 3-hour minimum weeknights.</p></div>
   <div class="svc reveal" style="transition-delay:.2s"><span class="svc-icon">&#127908;</span><h3>Live Sound</h3><div class="rate">Inquire</div><p>Live sound production services for events, showcases, and performances. Contact us for rates and availability.</p></div>
 </div>
 
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span class="mq-item">Kanye West</span><span class="mq-sep"> &middot; </span><span class="mq-item">Howard Leese</span><span class="mq-sep"> &middot; </span><span class="mq-item">David Lombardo</span><span class="mq-sep"> &middot; </span><span class="mq-item">Ratta Blanca</span><span class="mq-sep"> &middot; </span><span class="mq-item">Heaven and Earth</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jamie Kime</span><span class="mq-sep"> &middot; </span><span class="mq-item">Doug Pettibone</span><span class="mq-sep"> &middot; </span><span class="mq-item">Roni Lee</span><span class="mq-sep"> &middot; </span><span class="mq-item">Dillinger Steele</span><span class="mq-sep"> &middot; </span><span class="mq-item">Carti B.</span><span class="mq-sep"> &middot; </span><span class="mq-item">Mighty Cash Cats</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jeremiah Samuels</span><span class="mq-sep"> &middot; </span>
-    <span class="mq-item">Kanye West</span><span class="mq-sep"> &middot; </span><span class="mq-item">Howard Leese</span><span class="mq-sep"> &middot; </span><span class="mq-item">David Lombardo</span><span class="mq-sep"> &middot; </span><span class="mq-item">Ratta Blanca</span><span class="mq-sep"> &middot; </span><span class="mq-item">Heaven and Earth</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jamie Kime</span><span class="mq-sep"> &middot; </span><span class="mq-item">Doug Pettibone</span><span class="mq-sep"> &middot; </span><span class="mq-item">Roni Lee</span><span class="mq-sep"> &middot; </span><span class="mq-item">Dillinger Steele</span><span class="mq-sep"> &middot; </span><span class="mq-item">Carti B.</span><span class="mq-sep"> &middot; </span><span class="mq-item">Mighty Cash Cats</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jeremiah Samuels</span><span class="mq-sep"> &middot; </span>
+    <span class="mq-item">Kanye West</span><span class="mq-sep"> &middot; </span><span class="mq-item">Howard Leese</span><span class="mq-sep"> &middot; </span><span class="mq-item">David Lombardo</span><span class="mq-sep"> &middot; </span><span class="mq-item">Ratta Blanca</span><span class="mq-sep"> &middot; </span><span class="mq-item">Heaven and Earth</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jamie Kime</span><span class="mq-sep"> &middot; </span><span class="mq-item">Doug Pettibone</span><span class="mq-sep"> &middot; </span><span class="mq-item">Roni Lee</span><span class="mq-sep"> &middot; </span><span class="mq-item">Dillinger Steele</span><span class="mq-sep"> &middot; </span><span class="mq-item">Cardi B.</span><span class="mq-sep"> &middot; </span><span class="mq-item">Mighty Cash Cats</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jeremiah Samuels</span><span class="mq-sep"> &middot; </span>
+    <span class="mq-item">Kanye West</span><span class="mq-sep"> &middot; </span><span class="mq-item">Howard Leese</span><span class="mq-sep"> &middot; </span><span class="mq-item">David Lombardo</span><span class="mq-sep"> &middot; </span><span class="mq-item">Ratta Blanca</span><span class="mq-sep"> &middot; </span><span class="mq-item">Heaven and Earth</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jamie Kime</span><span class="mq-sep"> &middot; </span><span class="mq-item">Doug Pettibone</span><span class="mq-sep"> &middot; </span><span class="mq-item">Roni Lee</span><span class="mq-sep"> &middot; </span><span class="mq-item">Dillinger Steele</span><span class="mq-sep"> &middot; </span><span class="mq-item">Cardi B.</span><span class="mq-sep"> &middot; </span><span class="mq-item">Mighty Cash Cats</span><span class="mq-sep"> &middot; </span><span class="mq-item">Jeremiah Samuels</span><span class="mq-sep"> &middot; </span>
   </div>
 </div>
 
@@ -347,7 +354,7 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
       <div class="section-label">Studio Availability</div>
       <h2>Check the<br><span class="accent">Calendar</span></h2>
     </div>
-    <p>Open slots are ready to book. Recording from $60/hr, rehearsal from $30/hr. Call, text, or fill out the booking form below.</p>
+    <p>Open slots are ready to book. Recording from $70/hr, rehearsal from $35/hr. Call or fill out the booking form.</p>
   </div>
   <div class="custom-cal reveal" style="transition-delay:.1s">
     <div class="cal-header">
@@ -365,17 +372,23 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
       frameborder="0"
       scrolling="no">
     </iframe>
+    <script>
+      // Phones get the list view: the month grid is too narrow to show names
+      if (window.matchMedia('(max-width:768px)').matches) {
+        var cal = document.currentScript.previousElementSibling;
+        cal.src = cal.src.replace('mode=MONTH', 'mode=AGENDA');
+      }
+    </script>
   </div>
   <div class="rates-strip reveal" style="transition-delay:.2s">
-    <div class="rate-card"><div class="rate-label">Recording per hour</div><div class="rate-price">$60 <small>/hr</small></div></div>
-    <div class="rate-card"><div class="rate-label">Rehearsal 3 hr minimum</div><div class="rate-price">$30 <small>/hr</small></div></div>
-    <div class="rate-card"><div class="rate-label">Rehearsal Day Lockout 12 hrs</div><div class="rate-price">$240</div></div>
+    <div class="rate-card"><div class="rate-label">Recording per hour</div><div class="rate-price">$70 <small>/hr</small></div></div>
+    <div class="rate-card"><div class="rate-label">Rehearsal 3 hr minimum</div><div class="rate-price">$35 <small>/hr</small></div></div>
+    <div class="rate-card"><div class="rate-label">Rehearsal Day Lockout 12 hrs</div><div class="rate-price">$310</div></div>
     <div class="rate-card"><div class="rate-label">Project &amp; Block Rates</div><div class="rate-price" style="font-size:22px;padding-top:8px;color:var(--tape)">Inquire</div></div>
   </div>
   <div class="booking-cta reveal" style="transition-delay:.3s">
     <a href="contact.html" class="btn-primary">Request a Session</a>
     <a href="tel:8056442579" class="btn-ghost">Call (805) 644-2579</a>
-    <a href="sms:8056442579" class="btn-ghost">Text Us</a>
   </div>
 </section>
 
@@ -388,20 +401,20 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
     <span class="ig-handle">@freshgroundsound</span>
   </div>
   <div class="ig-grid reveal" style="transition-delay:.1s">
-    <div class="ig-post"><img src="photos/ig-1-vocalist.jpg" alt="Vocal session"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig-2-drums.jpg" alt="Drum kit"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig-3-console.jpg" alt="SSL console"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig-4-guitar.jpg" alt="Guitar tracking"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig-5-ua.jpg" alt="Universal Audio 6176"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig-6-session.jpg" alt="Recording session"><div class="ig-overlay"><span>View Post</span></div></div>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig-1-vocalist.webp" alt="Vocal session" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig-2-drums.webp" alt="Drum kit" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig-3-console.webp" alt="SSL console" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig-4-guitar.webp" alt="Guitar tracking" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig-5-ua.webp" alt="Universal Audio 6176" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig-6-session.webp" alt="Recording session" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
   </div>
   <div class="ig-grid reveal" style="transition-delay:.2s">
-    <div class="ig-post"><img src="photos/ig2-1-band.jpg" alt="Full band rehearsal"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig2-2-distressor.jpg" alt="Distressor compressors"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig2-3-rehearsal.jpg" alt="Rehearsal room"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig2-4-rack.jpg" alt="Outboard rack gear"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig2-5-piano.jpg" alt="Piano room session"><div class="ig-overlay"><span>View Post</span></div></div>
-    <div class="ig-post"><img src="photos/ig2-couch.jpg" alt="Writers on the couch"><div class="ig-overlay"><span>View Post</span></div></div>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig2-1-band.webp" alt="Full band rehearsal" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig2-2-distressor.webp" alt="Distressor compressors" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig2-3-rehearsal.webp" alt="Rehearsal room" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig2-4-rack.webp" alt="Outboard rack gear" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig2-5-piano.webp" alt="Piano room session" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
+    <a class="ig-post" href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener"><img src="photos/small/ig2-couch.webp" alt="Writers on the couch" loading="lazy"><div class="ig-overlay"><span>View on Instagram</span></div></a>
   </div>
   <div class="ig-follow reveal" style="transition-delay:.2s">
     <a href="https://instagram.com/freshgroundsound" target="_blank" rel="noopener">Follow @freshgroundsound</a>
@@ -433,8 +446,8 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
       <div class="footer-tagline">Ventura, California &middot; Est. 1983</div>
       <p>Professional recording, rehearsal, and live sound production on the coast of Southern California.</p>
     </div>
-    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="equipment.html">Equipment &amp; Rates</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Book a Session</a></li></ul></div>
-    <div class="footer-col"><h4>Services</h4><ul><li><a href="equipment.html">Recording &mdash; $60/hr</a></li><li><a href="equipment.html">Rehearsal &mdash; $30/hr</a></li><li><a href="contact.html">Live Sound</a></li><li><a href="contact.html">Block Rates</a></li></ul></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="equipment.html">Equipment &amp; Rates</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Book a Session</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="equipment.html">Recording &mdash; $70/hr</a></li><li><a href="equipment.html">Rehearsal &mdash; $35/hr</a></li><li><a href="contact.html">Live Sound</a></li><li><a href="contact.html">Block Rates</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><p>3740 Transport Street<br>Ventura, CA 93003<br><br><a href="tel:8056442579">(805) 644-2579</a><br><a href="mailto:Freshgroundsound@gmail.com">Freshgroundsound@gmail.com</a></p></div>
   </div>
   <div class="footer-bottom">
@@ -451,9 +464,9 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
   <div class="chat-head">
     <div class="chat-head-info">
       <div class="chat-avatar">&#127932;</div>
-      <div class="chat-head-text"><h4>Studio Assistant</h4><p>Powered by Gemini</p></div>
+      <div class="chat-head-text"><h4>Studio Assistant</h4><p>Rates, hours &amp; gear</p></div>
     </div>
-    <button id="chatClose">&#10005;</button>
+    <button id="chatClose" aria-label="Close booking assistant">&#10005;</button>
   </div>
   <div class="chat-chips">
     <button class="chat-chip">Recording rates?</button>
@@ -463,10 +476,10 @@ footer{background:var(--deep);border-top:1px solid var(--hairline);padding:64px 
   </div>
   <div id="chatMessages"></div>
   <div class="chat-input-row">
-    <textarea id="chatInput" rows="1" placeholder="Ask about rates, gear, availability..."></textarea>
-    <button id="chatSend">&#8594;</button>
+    <textarea id="chatInput" rows="1" placeholder="Ask about rates, gear, hours..." aria-label="Your question"></textarea>
+    <button id="chatSend" aria-label="Send question">&#8594;</button>
   </div>
-  <div class="gemini-badge">Powered by Google Gemini AI</div>
+  <div class="gemini-badge">Quick answers &middot; Call to confirm details</div>
 </div>
 
 <script>
@@ -503,79 +516,6 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('carPrev').addEventListener('click',function(){goTo(ci-1);sc();sa();});
   sa();
 
-  // CALENDAR
-  var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var DA=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  var HR=[11,12,13,14,15,16,17,18,19,20,21];
-  var cv='month', cd=new Date();
-
-  function demo(from,to){
-    var ev=[],lb=['Recording Session','Band Rehearsal','Tracking Day','Mix Session','Overdubs','Full Band Lockout','Recording'],d=new Date(from),i=0;
-    while(d<to){
-      var s=Math.abs(Math.sin(d.getDate()*7+d.getMonth()*31));
-      if(s>0.58){var sh=11+Math.floor(Math.abs(Math.sin(d.getDate()*3))*7),dur=2+Math.floor(Math.abs(Math.cos(d.getDate()*5))*4),e=new Date(d),en=new Date(d);e.setHours(sh,0,0,0);en.setHours(sh+dur,0,0,0);ev.push({title:lb[i%lb.length],start:e,end:en});i++;}
-      d.setDate(d.getDate()+1);
-    }
-    return ev;
-  }
-
-  function renderMonth(){
-    var yr=cd.getFullYear(),mo=cd.getMonth();
-    document.getElementById('calTitle').textContent=MO[mo]+' '+yr;
-    var first=new Date(yr,mo,1),last=new Date(yr,mo+1,0);
-    var from=new Date(yr,mo,1-first.getDay()),to=new Date(yr,mo,last.getDate()+(6-last.getDay())+1);
-    var events=demo(from,to),grid=document.getElementById('monthGrid');
-    grid.innerHTML='';
-    var today=new Date();today.setHours(0,0,0,0);
-    var c=new Date(from);
-    while(c<to){
-      var cd2=new Date(c);cd2.setHours(0,0,0,0);
-      var cell=document.createElement('div');
-      cell.className='month-cell'+(c.getMonth()!==mo?' other-month':'')+(cd2.getTime()===today.getTime()?' today':'');
-      var num=document.createElement('div');num.className='month-num';num.textContent=c.getDate();cell.appendChild(num);
-      events.filter(function(e){var ed=new Date(e.start);ed.setHours(0,0,0,0);return ed.getTime()===cd2.getTime();}).slice(0,3).forEach(function(e){var ev=document.createElement('div');ev.className='month-event';ev.textContent=e.title;cell.appendChild(ev);});
-      grid.appendChild(cell);c.setDate(c.getDate()+1);
-    }
-  }
-
-  function renderWeek(){
-    var ws=new Date(cd);ws.setDate(cd.getDate()-cd.getDay());ws.setHours(0,0,0,0);
-    var we=new Date(ws);we.setDate(ws.getDate()+7);
-    var el=new Date(we);el.setDate(el.getDate()-1);
-    document.getElementById('calTitle').textContent=MO[ws.getMonth()].slice(0,3)+' '+ws.getDate()+' - '+MO[el.getMonth()].slice(0,3)+' '+el.getDate()+', '+el.getFullYear();
-    var events=demo(ws,we),grid=document.getElementById('weekGrid');
-    grid.innerHTML='';
-    var today=new Date();today.setHours(0,0,0,0);
-    var corner=document.createElement('div');corner.className='week-col-head';corner.style.cssText='background:var(--black);border-right:1px solid var(--hairline)';grid.appendChild(corner);
-    for(var d=0;d<7;d++){var day=new Date(ws);day.setDate(ws.getDate()+d);var it=day.getTime()===today.getTime();var h=document.createElement('div');h.className='week-col-head'+(it?' is-today':'');h.innerHTML='<span class="dname">'+DA[d]+'</span><span class="dnum">'+day.getDate()+'</span>';grid.appendChild(h);}
-    HR.forEach(function(hour){
-      var tl=document.createElement('div');tl.className='week-time';tl.textContent=hour===12?'12 pm':hour<12?hour+' am':(hour-12)+' pm';grid.appendChild(tl);
-      for(var d=0;d<7;d++){
-        var day=new Date(ws);day.setDate(ws.getDate()+d);
-        var col=document.createElement('div');col.className='week-day-col';
-        var slot=document.createElement('div');slot.className='week-slot';
-        events.filter(function(e){var eD=new Date(e.start);eD.setHours(0,0,0,0);var dD=new Date(day);dD.setHours(0,0,0,0);return eD.getTime()===dD.getTime()&&e.start.getHours()===hour;}).forEach(function(e){var dur=Math.max(1,(e.end-e.start)/3600000);var ev=document.createElement('div');ev.className='week-event';ev.style.height=(dur*60-6)+'px';ev.textContent=e.title;slot.appendChild(ev);});
-        col.appendChild(slot);grid.appendChild(col);
-      }
-    });
-  }
-
-  function calRender(){if(cv==='month')renderMonth();else renderWeek();}
-
-  document.getElementById('calPrev').addEventListener('click',function(){if(cv==='month')cd.setMonth(cd.getMonth()-1);else cd.setDate(cd.getDate()-7);calRender();});
-  document.getElementById('calNext').addEventListener('click',function(){if(cv==='month')cd.setMonth(cd.getMonth()+1);else cd.setDate(cd.getDate()+7);calRender();});
-
-  window.calSwitch=function(view){
-    cv=view;
-    document.getElementById('calMonth').style.display=view==='month'?'block':'none';
-    document.getElementById('calWeek').style.display=view==='week'?'block':'none';
-    document.getElementById('tabMonth').classList.toggle('active',view==='month');
-    document.getElementById('tabWeek').classList.toggle('active',view==='week');
-    calRender();
-  };
-
-  calRender();
-
   // MOBILE NAV
   var hamburgerBtn=document.getElementById('navHamburger');
   var mobileNavEl=document.getElementById('mobileNav');
@@ -585,28 +525,40 @@ document.addEventListener('DOMContentLoaded', function() {
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mobileNavEl.classList.contains('is-open'))closeMobileNav();});
   mobileNavEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMobileNav);});
 
-  // CHAT
-  var GKEY='YOUR_GEMINI_API_KEY_HERE';
-  var GURL='https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+GKEY;
-  var SYS='You are the booking assistant for Fresh Ground Sound studio in Ventura CA. Phone (805)644-2579. Recording $60/hr, Rehearsal $30/hr min 3hrs, 3hrs=$90 4hrs=$110 5hrs=$130 12hrs=$240. Hours 11am-10pm. 48hr cancellation policy. SSL-XL, Pro Tools, UAD, Neve, API gear. Be warm and concise.';
-  var hist=[];
+  // CHAT: answers come from the studio's published rates and gear.
+  // Do not put an AI API key here: anything in this file is public.
+  var CALL=' Call <a href="tel:8056442579">(805) 644-2579</a> to confirm.';
+  var ANSWERS=[
+    [/cancel|no.?show|refund/i,'We need 48 hours notice to cancel. Late cancellations and no-shows are charged in full.'],
+    [/includ|drum|\bpa\b|cymbal|bring/i,'Recording includes an assistant engineer (a producer is not included). Rehearsal includes the PA, 4 mics, a 5-piece drum kit, a bass cab and stands. Bring your own cymbals, snare, kick pedal and throne.'],
+    [/live sound|event/i,'Live sound is quoted per event.'+CALL],
+    [/rate|price|cost|how much|\$/i,'Recording is $70/hr. Rehearsal is $35/hr: 3 hours $105, 4 hours $140, 5 hours $175, 8 hours $220, 12-hour lockout $310. Ask about block rates.'],
+    [/hours|open|close|when|what time/i,'Sessions are by appointment, 11am to 10pm daily. Rehearsals have a 3-hour minimum on weeknights.'],
+    [/availab|calendar|book|schedul|reserv/i,'Check the <a href="#booking">studio calendar</a>, then send a <a href="contact.html">session request</a>.'+CALL],
+    [/gear|equipment|console|\bmics?\b|microphone|pro tools|preamp/i,'We run an SSL-XL console, Pro Tools and UAD processing with Neve and API outboard. See the full <a href="equipment.html">equipment list</a>.'],
+    [/rehears/i,'Rehearsal is $35/hr. 3 hours is $105, 4 hours $140, 5 hours $175, 8 hours $220, and a 12-hour day lockout is $310.'],
+    [/record|mix|track/i,'Recording is $70/hr. Ask us about project and block rates.'+CALL],
+    [/where|address|location|park|direction/i,'We are at 3740 Transport Street, Ventura, CA 93003. <a href="https://maps.google.com/?q=3740+Transport+St+Ventura+CA+93003" target="_blank" rel="noopener">Open in Google Maps</a>.']
+  ];
+  var FALLBACK='I can only answer questions about rates, hours, gear and booking. For anything else, call <a href="tel:8056442579">(805) 644-2579</a> or email <a href="mailto:Freshgroundsound@gmail.com">Freshgroundsound@gmail.com</a>.';
+  var greeted=false;
   var cw=document.getElementById('chatWidget'),ct2=document.getElementById('chatToggle'),cc=document.getElementById('chatClose'),cm=document.getElementById('chatMessages'),ci2=document.getElementById('chatInput'),cs=document.getElementById('chatSend');
-  ct2.addEventListener('click',function(){cw.classList.toggle('open');if(cw.classList.contains('open')&&hist.length===0)setTimeout(function(){addM('bot',"Hey! Ask me anything about sessions, rates, gear, or availability.");},400);});
+  ct2.addEventListener('click',function(){cw.classList.toggle('open');if(!greeted){greeted=true;addM('bot','Hey! Ask me about rates, hours, gear or booking.');}});
   cc.addEventListener('click',function(){cw.classList.remove('open');});
   cs.addEventListener('click',sendC);
   ci2.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendC();}});
   document.querySelectorAll('.chat-chip').forEach(function(chip){chip.addEventListener('click',function(){ci2.value=chip.textContent;sendC();});});
-  function addM(role,text){var d=document.createElement('div');d.className='chat-msg '+role;d.innerHTML='<div class="chat-bubble">'+text+'</div>';cm.appendChild(d);cm.scrollTop=cm.scrollHeight;}
-  async function sendC(){
+  function addM(role,text){
+    var d=document.createElement('div'),b=document.createElement('div');
+    d.className='chat-msg '+role;b.className='chat-bubble';
+    if(role==='user')b.textContent=text;else b.innerHTML=text; // visitor text is never treated as HTML
+    d.appendChild(b);cm.appendChild(d);cm.scrollTop=cm.scrollHeight;
+  }
+  function sendC(){
     var text=ci2.value.trim();if(!text)return;
-    ci2.value='';addM('user',text);hist.push({role:'user',parts:[{text:text}]});
-    var ty=document.createElement('div');ty.className='chat-msg bot typing';ty.innerHTML='<div class="chat-bubble"><span></span><span></span><span></span></div>';cm.appendChild(ty);cm.scrollTop=cm.scrollHeight;cs.disabled=true;
-    try{
-      var res=await fetch(GURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:SYS}]},contents:hist,generationConfig:{temperature:.7,maxOutputTokens:512}})});
-      var data=await res.json();var reply=data.candidates[0].content.parts[0].text;
-      hist.push({role:'model',parts:[{text:reply}]});ty.remove();addM('bot',reply);
-    }catch(err){ty.remove();addM('bot',"Having trouble connecting. Call us at <a href='tel:8056442579'>(805) 644-2579</a>.");}
-    cs.disabled=false;ci2.focus();
+    ci2.value='';addM('user',text);
+    var hit=ANSWERS.find(function(a){return a[0].test(text);});
+    addM('bot',hit?hit[1]:FALLBACK);
   }
 
 });

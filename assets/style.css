@@ -421,6 +421,7 @@ footer {
 .mobile-nav-links li:nth-child(3) a { transition-delay: 0.16s; }
 .mobile-nav-links li:nth-child(4) a { transition-delay: 0.21s; }
 .mobile-nav-links li:nth-child(5) a { transition-delay: 0.26s; }
+.mobile-nav-links li:nth-child(6) a { transition-delay: 0.31s; }
 .mobile-nav-links li a:hover { color: var(--cream); }
 .mobile-nav-links li a.active { color: var(--amber); }
 .mobile-nav-phone-link {
@@ -439,14 +440,25 @@ footer {
 /* ── Mobile ── */
 @media (max-width: 768px) {
   nav { padding: 20px 24px; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
   .section { padding: 64px 24px; }
   .page-header { padding: 120px 24px 60px; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
 }
-@media (min-width: 769px) {
+/* The full menu needs about 1320px, so smaller screens use the menu button */
+@media (max-width: 1320px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .mobile-nav-overlay { display: flex; }
+}
+@media (min-width: 769px) and (max-width: 1320px) {
+  .nav-phone { margin-left: auto; margin-right: 24px; }
+}
+@media (min-width: 1321px) {
   .nav-hamburger { display: none !important; }
   .mobile-nav-overlay { display: none !important; }
 }
+@media(max-height:600px){.mobile-nav-overlay{padding:104px 48px 8px;}.mobile-nav-links li a{font-size:22px;padding:4px 0;}.mobile-nav-phone-link{margin-top:12px;}}
+
+/* No custom cursor on touch screens */
+@media (hover: none) { .cursor, .cursor-ring { display: none; } }

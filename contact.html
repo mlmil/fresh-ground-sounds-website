@@ -8,9 +8,9 @@
 <style>
 
 /* Page header override — dark photo background */
-.page-header{height:50vh;position:relative;display:flex;align-items:flex-end;padding:0 48px 80px;background:var(--deep);overflow:hidden;}
+.page-header{min-height:50vh;position:relative;display:flex;align-items:flex-end;padding:130px 48px 80px;background:var(--deep);overflow:hidden;}
 .page-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.95) 0%,rgba(10,9,8,.4) 100%);z-index:1;}
-.page-header-bg{position:absolute;inset:0;background:url('photos/carousel-4-engineer.jpg') center/cover no-repeat;filter:brightness(.35);}
+.page-header-bg{position:absolute;inset:0;background:url('photos/large/carousel-4-engineer.webp') center/cover no-repeat;filter:brightness(.35);}
 .page-header h1,.page-header .page-header-label{position:relative;z-index:2;}
 
 /*
@@ -224,6 +224,13 @@
   color: var(--muted);
 }
 
+/* Email handoff */
+.form-handoff { display: none; margin-top: 32px; padding: 28px 24px; border: 1px solid var(--tape); }
+.form-handoff h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 8px; }
+.form-handoff p { font-size: 15px; line-height: 1.7; color: var(--cream); }
+.form-handoff-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.form-handoff pre { margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.7; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
 /* Success state */
 .form-success {
   display: none;
@@ -260,7 +267,7 @@
 }
 
 @media(max-width:900px){
-  .page-header{padding:0 24px 60px;height:40vh;}
+  .page-header{padding:120px 24px 60px;height:auto;min-height:40vh;}
   .contact-layout { grid-template-columns: 1fr; gap: 48px; padding: 60px 24px; }
   .form-row { grid-template-columns: 1fr; }
   .booking-form-wrap { padding: 32px 24px; }
@@ -316,15 +323,8 @@
       <a href="tel:8056442579" class="qc-btn">
         <span class="qc-btn-icon">📞</span>
         <div class="qc-btn-text">
-          <span class="label">Call or Text</span>
+          <span class="label">Call</span>
           <span class="value">(805) 644-2579</span>
-        </div>
-      </a>
-      <a href="sms:8056442579" class="qc-btn">
-        <span class="qc-btn-icon">💬</span>
-        <div class="qc-btn-text">
-          <span class="label">Text Us</span>
-          <span class="value">Send a Text Message</span>
         </div>
       </a>
       <a href="mailto:Freshgroundsound@gmail.com" class="qc-btn">
@@ -349,10 +349,10 @@
       <div class="info-label">Quick Rates</div>
       <div class="info-value" style="font-size:16px">
         <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding:10px 0;font-family:'DM Mono',monospace;font-size:12px;">
-          <span style="color:var(--muted)">Recording</span><span style="color:var(--amber)">$60/hr</span>
+          <span style="color:var(--muted)">Recording</span><span style="color:var(--amber)">$70/hr</span>
         </div>
         <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--hairline);padding:10px 0;font-family:'DM Mono',monospace;font-size:12px;">
-          <span style="color:var(--muted)">Rehearsal</span><span style="color:var(--amber)">$30/hr</span>
+          <span style="color:var(--muted)">Rehearsal</span><span style="color:var(--amber)">$35/hr</span>
         </div>
         <div style="display:flex;justify-content:space-between;padding:10px 0;font-family:'DM Mono',monospace;font-size:12px;">
           <span style="color:var(--muted)">Block Rates</span><span style="color:var(--tape)">Inquire</span>
@@ -397,8 +397,8 @@
           <label for="service">Service *</label>
           <select id="service" name="service" required onchange="updateEstimate()">
             <option value="" disabled selected>Select a service</option>
-            <option value="recording">Recording — $60/hr</option>
-            <option value="rehearsal">Rehearsal — $30/hr</option>
+            <option value="recording">Recording — $70/hr</option>
+            <option value="rehearsal">Rehearsal — $35/hr</option>
             <option value="live-sound">Live Sound Production</option>
             <option value="block-rate">Block Rate (inquire)</option>
           </select>
@@ -469,6 +469,16 @@
       </div>
     </form>
 
+    <div class="form-handoff" id="formHandoff" role="status">
+      <h3>One more step</h3>
+      <p>Your request is ready but not sent yet. Press send in the email that opens. If nothing opens, use the button below.</p>
+      <div class="form-handoff-actions">
+        <a id="sendEmail" class="btn-primary" href="mailto:Freshgroundsound@gmail.com">Open Email</a>
+      </div>
+      <p>No email app? Copy this to Freshgroundsound@gmail.com or call (805) 644-2579.</p>
+      <pre id="requestSummary"></pre>
+    </div>
+
     <div class="form-success" id="formSuccess">
       <div class="success-icon">🎙️</div>
       <h3>Request Sent!</h3>
@@ -499,8 +509,8 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand"><div class="logo">Fresh Ground Sound</div><div class="tagline">Ventura, California · Est. 1983</div><p>Professional recording, rehearsal, and live sound production on the coast of Southern California.</p></div>
-    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
-    <div class="footer-col"><h4>Services</h4><ul><li><a href="equipment.html">Recording — $60/hr</a></li><li><a href="equipment.html">Rehearsal — $30/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="equipment.html">Recording — $70/hr</a></li><li><a href="equipment.html">Rehearsal — $35/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><p>3740 Transport Street<br>Ventura, CA 93003<br><br><a href="tel:8056442579">(805) 644-2579</a><br><a href="mailto:Freshgroundsound@gmail.com">Freshgroundsound@gmail.com</a></p></div>
   </div>
   <div class="footer-bottom"><p>© 2025 Fresh Ground Records</p><p>3740 Transport Street · Ventura, CA 93003</p></div>
@@ -516,7 +526,7 @@ function updateEstimate() {
   const totalEl = document.getElementById('estTotal');
   const noteEl = document.getElementById('estNote');
 
-  const rates = { recording: 60, rehearsal: 30 };
+  const rates = { recording: 70, rehearsal: 35 };
 
   if (!service || !hours || !(service in rates)) {
     estimator.style.display = 'none';
@@ -524,18 +534,33 @@ function updateEstimate() {
   }
 
   estimator.style.display = 'block';
-  let total = rates[service] * hours;
-
-  // Rehearsal package rates
-  if (service === 'rehearsal') {
-    if (hours >= 12) total = 240;
-    else if (hours >= 5) total = 130;
-    else if (hours >= 4) total = 110;
-    else if (hours >= 3) total = 90;
-  }
+  // Long rehearsals have a flat price; everything else is hourly
+  const rehearsalFlat = { 8: 220, 12: 310 };
+  const total = (service === 'rehearsal' && rehearsalFlat[hours]) || rates[service] * hours;
 
   totalEl.textContent = '$' + total.toFixed(0);
   noteEl.innerHTML = `Estimate only<br>Final rate confirmed at booking`;
+}
+
+// Fallback delivery: a pre-filled email the visitor sends themselves
+function openBookingEmail(form) {
+  const field = id => {
+    const el = document.getElementById(id);
+    return el.tagName === 'SELECT' ? (el.value && el.value !== '0' ? el.selectedOptions[0].text : '') : el.value.trim();
+  };
+  const body = [
+    ['Name', 'name'], ['Phone', 'phone'], ['Email', 'email'], ['Service', 'service'],
+    ['Hours', 'hours'], ['Preferred date', 'preferred-date'], ['Preferred time', 'preferred-time'],
+    ['Project type', 'project-type'], ['Details', 'message']
+  ].filter(([, id]) => field(id)).map(([label, id]) => `${label}: ${field(id)}`).join('\n');
+  const mailto = `mailto:Freshgroundsound@gmail.com?subject=${encodeURIComponent('Session request from ' + field('name'))}&body=${encodeURIComponent(body)}`;
+
+  document.getElementById('sendEmail').href = mailto;
+  document.getElementById('requestSummary').textContent = body;
+  const panel = document.getElementById('formHandoff');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  window.location.href = mailto;
 }
 
 // Form submission
@@ -545,9 +570,9 @@ document.getElementById('bookingForm').addEventListener('submit', async function
   const form = this;
   const action = form.getAttribute('action');
 
-  // If Formspree not yet configured, show a friendly message
+  // Until Formspree is configured, hand the request to the visitor's email app
   if (!action || action === 'YOUR_FORMSPREE_ENDPOINT') {
-    alert('Booking form not yet configured. Please call (805) 644-2579 or email Freshgroundsound@gmail.com to book your session.');
+    openBookingEmail(form);
     return;
   }
 

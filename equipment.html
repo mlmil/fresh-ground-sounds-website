@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
 /* Page header override — dark photo background */
-.page-header{height:50vh;position:relative;display:flex;align-items:flex-end;padding:0 48px 80px;background:var(--deep);overflow:hidden;}
+.page-header{min-height:50vh;position:relative;display:flex;align-items:flex-end;padding:130px 48px 80px;background:var(--deep);overflow:hidden;}
 .page-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,9,8,.95) 0%,rgba(10,9,8,.4) 100%);z-index:1;}
-.page-header-bg{position:absolute;inset:0;background:url('photos/carousel-1-console.jpg') center/cover no-repeat;filter:brightness(.35);}
+.page-header-bg{position:absolute;inset:0;background:url('photos/large/carousel-1-console.webp') center/cover no-repeat;filter:brightness(.35);}
 .page-header h1,.page-header .page-header-label{position:relative;z-index:2;}
 .gear-section { padding: 0 48px 80px; }
 .gear-section h3 {
@@ -149,7 +149,7 @@
   filter: invert(1) hue-rotate(180deg) brightness(0.85) saturate(0.7);
 }
 @media(max-width:768px){
-  .page-header{padding:0 24px 60px;height:40vh;}
+  .page-header{padding:120px 24px 60px;height:auto;min-height:40vh;}
   .rates-grid { grid-template-columns: 1fr; padding: 0 24px 60px; }
   .gear-section { padding: 0 24px 60px; }
   .dims-grid { grid-template-columns: repeat(2,1fr); }
@@ -188,7 +188,7 @@
   <div class="rate-block reveal" id="recording">
     <div class="section-label">Studio A</div>
     <h3>Recording</h3>
-    <div class="big-rate">$60<span style="font-size:24px;color:var(--muted)">/hr</span></div>
+    <div class="big-rate">$70<span style="font-size:24px;color:var(--muted)">/hr</span></div>
     <ul>
       <li>Tracking & Overdubbing <span>Included</span></li>
       <li>Mixing <span>Included</span></li>
@@ -204,12 +204,13 @@
   <div class="rate-block reveal" style="transition-delay:.15s" id="rehearsal">
     <div class="section-label">Rehearsal Room</div>
     <h3>Rehearsal</h3>
-    <div class="big-rate">$30<span style="font-size:24px;color:var(--muted)">/hr</span></div>
+    <div class="big-rate">$35<span style="font-size:24px;color:var(--muted)">/hr</span></div>
     <ul>
-      <li>3 Hours (minimum weeknights) <span>$90</span></li>
-      <li>4 Hours <span>$110</span></li>
-      <li>5 Hours <span>$130</span></li>
-      <li>Day Lockout (12 hrs) <span>$240</span></li>
+      <li>3 Hours (minimum weeknights) <span>$105</span></li>
+      <li>4 Hours <span>$140</span></li>
+      <li>5 Hours <span>$175</span></li>
+      <li>8 Hours <span>$220</span></li>
+      <li>Day Lockout (12 hrs) <span>$310</span></li>
       <li>Available Hours <span>11am – 10pm</span></li>
     </ul>
     <p class="rate-note"><strong style="color:var(--cream)">Cancellation:</strong> 48-hour notice required or payment in full is due. Drum kit included — bring your own cymbals, snare, kick pedal, and throne.</p>
@@ -236,9 +237,7 @@
   <h3 class="reveal">Recording System</h3>
   <div class="gear-list reveal">
     <div class="gear-item">SSL-XL Console</div>
-    <div class="gear-item">Chandler 16 Mixer</div>
     <div class="gear-item">Pro Tools 12</div>
-    <div class="gear-item">Lynx HiLo</div>
     <div class="gear-item">Lynx Aurora n 16HD</div>
     <div class="gear-item">Universal Audio UAD-2 Satellite TB3 — Octo Core</div>
   </div>
@@ -269,7 +268,6 @@
     <div class="gear-item">Cascade Vin-Jet Ribbon (× 2)</div>
     <div class="gear-item">Royer R121</div>
     <div class="gear-item">Rode Classic II Tube (× 2)</div>
-    <div class="gear-item">SE z5600a II Tube</div>
     <div class="gear-item">ADK A51s IV (× 2)</div>
     <div class="gear-item">Audix ADX-51</div>
     <div class="gear-item">Audix D6</div>
@@ -320,6 +318,13 @@
       frameborder="0"
       scrolling="no">
     </iframe>
+    <script>
+      // Phones get the list view: the month grid is too narrow to show names
+      if (window.matchMedia('(max-width:768px)').matches) {
+        var cal = document.currentScript.previousElementSibling;
+        cal.src = cal.src.replace('mode=MONTH', 'mode=AGENDA');
+      }
+    </script>
   </div>
   <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--muted);margin-top:16px;">
     See an open slot? <a href="contact.html" style="color:var(--tape);text-decoration:none;">Contact us to reserve it →</a>
@@ -329,8 +334,8 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-brand"><div class="logo">Fresh Ground Sound</div><div class="tagline">Ventura, California · Est. 1983</div><p>Professional recording, rehearsal, and live sound production on the coast of Southern California.</p></div>
-    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
-    <div class="footer-col"><h4>Services</h4><ul><li><a href="#recording">Recording — $60/hr</a></li><li><a href="#rehearsal">Rehearsal — $30/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
+    <div class="footer-col"><h4>Navigate</h4><ul><li><a href="index.html">Home</a></li><li><a href="artists.html">Artists</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="equipment.html">Equipment</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Book</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#recording">Recording — $70/hr</a></li><li><a href="#rehearsal">Rehearsal — $35/hr</a></li><li><a href="contact.html">Live Sound</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><p>3740 Transport Street<br>Ventura, CA 93003<br><br><a href="tel:8056442579">(805) 644-2579</a><br><a href="mailto:Freshgroundsound@gmail.com">Freshgroundsound@gmail.com</a></p></div>
   </div>
   <div class="footer-bottom"><p>© 2025 Fresh Ground Records</p><p>3740 Transport Street · Ventura, CA 93003</p></div>
