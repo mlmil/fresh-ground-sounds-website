@@ -29,7 +29,7 @@ RECORDING:
 
 REHEARSAL:
 - $35/hr, 3-hour minimum on weeknights
-- 3 hrs: $90 | 4 hrs: $110 | 5 hrs: $130 | Day Lockout (12 hrs): $240
+- 3 hrs: $105 | 4 hrs: $140 | 5 hrs: $175 | 8 hrs: $220 | Day Lockout (12 hrs): $310
 - Hours: 11am–10pm bookings
 - Cancellation: 48-hour notice required or full payment due
 - Room: 20ft x 15ft, 16ft ceiling

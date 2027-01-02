@@ -534,22 +534,9 @@ function updateEstimate() {
   }
 
   estimator.style.display = 'block';
-  let total = rates[service] * hours;
-
-  // Rehearsal package rates
-  if (service === 'rehearsal') {
-    if (hours >= 12) total = 240;
-    else if (hours >= 5) total = 130;
-    else if (hours >= 4) total = 110;
-    else if (hours >= 3) total = 90;
-  }
-
-  // No published rehearsal price between 5 and 12 hours, so don't quote one
-  if (service === 'rehearsal' && hours > 5 && hours < 12) {
-    totalEl.textContent = 'Inquire';
-    noteEl.innerHTML = `5 hrs is $130, 12 hrs is $240<br>We'll confirm your rate`;
-    return;
-  }
+  // Long rehearsals have a flat price; everything else is hourly
+  const rehearsalFlat = { 8: 220, 12: 310 };
+  const total = (service === 'rehearsal' && rehearsalFlat[hours]) || rates[service] * hours;
 
   totalEl.textContent = '$' + total.toFixed(0);
   noteEl.innerHTML = `Estimate only<br>Final rate confirmed at booking`;
